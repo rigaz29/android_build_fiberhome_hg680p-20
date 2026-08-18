@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Local manifest — LineageOS 20 untuk Fiberhome HG680P (Amlogic S905X / GXL)
+
+  Pasang di: .repo/local_manifests/HG680P-20.xml
+  Manifest utama: repo init -u https://github.com/LineageOS/android.git -b lineage-20.0
+
+  PENTING: manifest LineageOS 20 memakai branch "lineage-20.0",
+  sedangkan tree Amlogic dan blob TheMuppets memakai "lineage-20" (tanpa .0).
+-->
+<manifest>
+
+  <!-- ============================================================
+       Device tree — buatan sendiri.
+       Ganti "rigaz29/android_device_fiberhome_hg680p" dengan repo kamu,
+       atau hapus baris ini dan salin manual ke device/fiberhome/hg680p.
+       ============================================================ -->
+  <project name="rigaz29/android_device_fiberhome_hg680p"
+           path="device/fiberhome/hg680p"
+           remote="github" revision="lineage-20" />
+
+  <!-- ============================================================
+       Common tree Amlogic.
+       gx-common/lineage.dependencies otomatis menarik:
+         device/amlogic/common
+         kernel/amlogic/linux-4.9-pie
+         kernel/amlogic/kernel-modules/mali-driver
+         kernel/amlogic/kernel-modules/media-pie
+         kernel/amlogic/kernel-modules/optee-pie
+       Ditulis eksplisit di sini supaya sync tidak bergantung pada breakfast.
+       ============================================================ -->
+  <project name="LineageOS/android_device_amlogic_gx-common"
+           path="device/amlogic/gx-common"
+           remote="github" revision="lineage-20" />
+  <project name="LineageOS/android_device_amlogic_common"
+           path="device/amlogic/common"
+           remote="github" revision="lineage-20" />
+
+  <!-- Kernel Amlogic 4.9 Pie -->
+  <project name="LineageOS/android_kernel_amlogic_linux-4.9-pie"
+           path="kernel/amlogic/linux-4.9-pie"
+           remote="github" revision="lineage-20" />
+
+  <!-- Modul kernel eksternal -->
+  <project name="LineageOS/android_hardware_amlogic_kernel-modules_mali-driver"
+           path="kernel/amlogic/kernel-modules/mali-driver"
+           remote="github" revision="lineage-20" />
+  <project name="LineageOS/android_hardware_amlogic_kernel-modules_media-pie"
+           path="kernel/amlogic/kernel-modules/media-pie"
+           remote="github" revision="lineage-20" />
+  <project name="LineageOS/android_hardware_amlogic_kernel-modules_optee-pie"
+           path="kernel/amlogic/kernel-modules/optee-pie"
+           remote="github" revision="lineage-20" />
+
+  <!-- ============================================================
+       Blob proprietary — generic Amlogic era Pie.
+       Tidak perlu extract dari firmware Android 6 bawaan HG680P.
+       ============================================================ -->
+  <project name="TheMuppets/proprietary_vendor_amlogic_gx-common"
+           path="vendor/amlogic/gx-common"
+           remote="github" revision="lineage-20" />
+
+  <!-- ============================================================
+       Driver WiFi — TIDAK ADA DI UPSTREAM. Tambahkan sendiri.
+       Casing hitam : RTL8189FS (SDIO)
+       Casing putih : RTL8188FU (USB)
+       Contoh (aktifkan setelah repo driver kamu siap):
+
+  <project name="rigaz29/android_hardware_amlogic_kernel-modules_rtl8189fs"
+           path="kernel/amlogic/kernel-modules/rtl8189fs"
+           remote="github" revision="lineage-20" />
+       ============================================================ -->
+
+</manifest>

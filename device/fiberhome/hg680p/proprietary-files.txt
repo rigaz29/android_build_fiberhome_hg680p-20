@@ -1,0 +1,10 @@
+# Blob khas HG680P.
+#
+# Blob umum GXL (display, media, audio, TEE) SUDAH disediakan oleh
+# vendor/amlogic/gx-common dari TheMuppets — jangan didaftarkan ulang di sini.
+#
+# File ini hanya untuk yang benar-benar khas unit:
+#   - firmware & kalibrasi WiFi (setelah chip dipastikan di Fase 00)
+#   - kunci HDCP, kalau mau dipertahankan
+#
+# Format: path relatif terhadap root partisi sumber.

@@ -1,0 +1,18 @@
+# build output
+out/
+*.img
+*.zip
+*.tar.gz
+
+# dump perangkat (besar)
+dump/
+*.PARTITION
+stock-emmc*.img
+
+# hasil dekompilasi dtb
+*.dtb
+stock*.dts
+
+# editor
+.vscode/
+*.swp

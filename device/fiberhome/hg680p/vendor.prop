@@ -1,0 +1,6 @@
+# Properti vendor khas HG680P.
+# Isi setelah bring-up; contoh yang biasa dipakai di STB Amlogic:
+#
+# ro.vendor.platform.has.mbxuimode=true
+# persist.vendor.sys.hdmi.autoresolution=false
+# ro.vendor.hdmi.default.resolution=1080p60hz

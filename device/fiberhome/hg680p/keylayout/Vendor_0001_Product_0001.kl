@@ -1,0 +1,28 @@
+# Keylayout remote IR — Fiberhome HG680P
+#
+# TODO Fase 12: ganti scancode di bawah dengan kode NEC remote asli.
+# Cara mendapatkan scancode sebenarnya, di device yang sudah boot:
+#
+#   adb shell getevent -l          # tekan tiap tombol, catat nilainya
+#   adb shell cat /proc/bus/input/devices
+#
+# Nilai di bawah hanya kerangka — hampir pasti belum cocok dengan remote kamu.
+
+key 103   DPAD_UP
+key 108   DPAD_DOWN
+key 105   DPAD_LEFT
+key 106   DPAD_RIGHT
+key 28    DPAD_CENTER
+
+key 158   BACK
+key 172   HOME
+key 139   MENU
+key 116   POWER
+
+key 115   VOLUME_UP
+key 114   VOLUME_DOWN
+key 113   VOLUME_MUTE
+
+key 165   MEDIA_PREVIOUS
+key 163   MEDIA_NEXT
+key 164   MEDIA_PLAY_PAUSE
